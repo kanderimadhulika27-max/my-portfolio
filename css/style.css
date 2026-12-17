@@ -882,3 +882,7 @@ td.num { white-space: nowrap; }
 @media (max-width: 44rem) {
   .walkthrough { grid-template-columns: 1fr; gap: 2rem; }
 }
+
+/* Two-column text table that fills the reading width */
+.feature-table { width: 100%; max-width: 48rem; min-width: 0; }
+.feature-table tbody th { font-weight: 600; }
