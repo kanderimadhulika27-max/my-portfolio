@@ -441,7 +441,7 @@ figcaption {
 
 .flow li::before {
   content: counter(step);
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 1.9rem;
@@ -591,3 +591,14 @@ code { font-family: var(--mono); font-size: 0.92em; }
 }
 
 .credits p { color: var(--muted); }
+
+/* Text blocks inside .wrap stay left-aligned with the page, at reading width */
+.wrap.prose,
+.wrap.credits {
+  max-width: var(--wide);
+}
+
+.wrap.prose > *,
+.wrap.credits > * {
+  max-width: var(--measure);
+}
