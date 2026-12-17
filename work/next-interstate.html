@@ -39,6 +39,7 @@
           <li><strong>Context:</strong> BADM 554 team project (AN2 Team 05)</li>
           <li><strong>Stakeholder:</strong> U.S. Department of Transportation</li>
           <li><strong>My role:</strong> highway data and integration</li>
+          <li><strong>Tools:</strong> DuckDB, BigQuery</li>
         </ul>
       </div>
     </header>
@@ -53,7 +54,7 @@
     <section class="case-section" aria-labelledby="did">
       <div class="wrap prose">
         <h2 id="did">What I did</h2>
-        <p>I sourced and analyzed the highway data and, as integrator, combined the four team members' data. The ranking works in three steps:</p>
+        <p>I sourced and analyzed the highway data and, as integrator, combined the four team members' data (see <a href="#data">How I built the data</a>). The ranking works in three steps:</p>
         <ol>
           <li><strong>Measure need</strong> as interstate traffic per lane-mile, averaged over 2022&ndash;2024.</li>
           <li><strong>Keep the busiest half:</strong> states at or above the median of 3.37 million vehicle-miles per lane-mile per year. That leaves 25 of the 50 states.</li>
@@ -62,9 +63,9 @@
       </div>
     </section>
 
-    <section class="case-section" aria-labelledby="work">
+    <section class="case-section" aria-labelledby="ranking">
       <div class="wrap">
-        <h2 id="work">The work</h2>
+        <h2 id="ranking">The ranking</h2>
 
         <div class="prose">
           <p>The top three are North Carolina (0.86), Tennessee (0.85) and South Carolina (0.83). They carry 23 to 35% more traffic per lane-mile than the median, and their populations grew 2.7 to 3.8% in two years. Indiana and Florida tie for fifth at 0.76.</p>
@@ -153,7 +154,7 @@
             </ol>
           </div>
 
-          <p class="chart-note">All three stay above the median in every year with data. Tennessee's 2024 traffic value is missing in the source, so it is left as a gap, not a zero.</p>
+          <p class="chart-note">All three stay above the median in every year with data. Tennessee's 2024 traffic value is missing in the source, so it is left as a gap, not a zero (see <a href="#missing">The missing row</a>).</p>
           <figcaption><span class="source">Source: FHWA Highway Statistics, tables VM-2 (traffic) and HM-60 (lane-miles).</span></figcaption>
         </figure>
 
@@ -172,11 +173,144 @@
       </div>
     </section>
 
+    <section class="case-section" aria-labelledby="data">
+      <div class="wrap">
+        <h2 id="data">How I built the data</h2>
+
+        <div class="prose">
+          <p>The four handoffs named states differently, covered different places and had different row counts. As integrator, I built a DuckDB warehouse from them with one row per state per year, keyed on state code and year. Population and finance were matched on standardized state names, and missing values were left missing rather than filled in.</p>
+        </div>
+
+        <figure>
+          <div class="merge" role="group" aria-labelledby="merge-cap">
+            <ul class="merge-sources">
+              <li><strong>Highway</strong><span>Madhulika</span><span>156 rows</span></li>
+              <li><strong>Population</strong><span>Sandra (Peihan)</span><span>156 rows</span></li>
+              <li><strong>Transit</strong><span>Nathaniel Asugi</span><span>168 rows</span></li>
+              <li><strong>Finance</strong><span>Duyen Nguyen</span><span>150 rows</span></li>
+            </ul>
+            <div class="merge-arrow" aria-hidden="true"></div>
+            <div class="merge-target">
+              <strong>One state-year table</strong>
+              <span>Key: state code + year</span>
+              <span>156 rows</span>
+            </div>
+          </div>
+          <figcaption id="merge-cap">Four team handoffs flow into one DuckDB table with one row per state per year.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="table-wrap">
+            <table>
+              <caption>Rows in each source and in the combined table</caption>
+              <thead>
+                <tr><th scope="col">Dataset</th><th scope="col" class="num">Rows</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Highway</td><td class="num">156</td></tr>
+                <tr><td>Population</td><td class="num">156</td></tr>
+                <tr><td>Transit</td><td class="num">168</td></tr>
+                <tr><td>Finance</td><td class="num">150</td></tr>
+                <tr><th scope="row">Combined state-year table</th><td class="num"><strong>156</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <h3>Checks on the combined table</h3>
+        <ul class="check-list">
+          <li><span>Duplicate keys</span><span class="count">0</span></li>
+          <li><span>Missing keys</span><span class="count">0</span></li>
+          <li><span>Invalid lane-mile records</span><span class="count">0</span></li>
+          <li><span>Incorrect traffic ratios</span><span class="count">0</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="missing">
+      <div class="wrap">
+        <h2 id="missing">The missing row</h2>
+
+        <div class="prose">
+          <p>Before dividing traffic by capacity for every state, I checked that the traffic table (VM-2) and the road capacity table (HM-60) cover the same states and years. I joined them on state and year with a full outer join, which keeps every row from both sides, including rows that have no partner.</p>
+          <p>The join returned 156 state-year rows: 155 matched, 0 appeared only in VM-2, and 1 appeared only in HM-60. That one row was Tennessee 2024. An inner join would have dropped it without warning. I kept Tennessee's 2024 traffic value as missing rather than zero, and flagged it in the ranking.</p>
+        </div>
+
+        <figure class="join-diagram">
+          <svg viewBox="0 0 520 300" role="img" aria-labelledby="join-title join-desc">
+            <title id="join-title">Full outer join of VM-2 and HM-60 on state and year</title>
+            <desc id="join-desc">Two overlapping circles. The left circle is VM-2, traffic. The right circle is HM-60, lane miles. 155 state-year rows sit in the overlap and match. 0 rows are only in VM-2. 1 row, Tennessee 2024, is only in HM-60.</desc>
+            <circle cx="195" cy="150" r="118" fill="#e4ece6" fill-opacity="0.7" stroke="#1f4d3a" stroke-width="2"/>
+            <circle cx="325" cy="150" r="118" fill="#e4ece6" fill-opacity="0.7" stroke="#1f4d3a" stroke-width="2"/>
+            <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" fill="#1f1d1a" text-anchor="middle">
+              <text x="150" y="22" font-size="15" font-weight="600">VM-2 (traffic)</text>
+              <text x="370" y="22" font-size="15" font-weight="600">HM-60 (lane miles)</text>
+              <text x="128" y="152" font-size="30" font-family="Georgia, serif">0</text>
+              <text x="128" y="176" font-size="13" fill="#57524a">only in VM-2</text>
+              <text x="260" y="152" font-size="30" font-family="Georgia, serif">155</text>
+              <text x="260" y="176" font-size="13" fill="#57524a">matched</text>
+              <text x="380" y="152" font-size="30" font-family="Georgia, serif">1</text>
+              <text x="380" y="176" font-size="13" fill="#57524a">only in HM-60</text>
+              <text x="380" y="196" font-size="13" font-weight="600" fill="#1f4d3a">Tennessee 2024</text>
+            </g>
+          </svg>
+          <figcaption>Joined on state and year. A full outer join keeps all three regions; an inner join keeps only the middle one.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="table-wrap">
+            <table>
+              <caption>Result of the full outer join</caption>
+              <thead>
+                <tr><th scope="col">State-year rows</th><th scope="col" class="num">Count</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Matched in both tables</td><td class="num">155</td></tr>
+                <tr><td>Only in VM-2</td><td class="num">0</td></tr>
+                <tr><td>Only in HM-60 (Tennessee 2024)</td><td class="num">1</td></tr>
+                <tr><th scope="row">Total</th><td class="num"><strong>156</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <figure>
+          <pre><code>SELECT COALESCE(m.State, l.State) AS State,
+       COALESCE(m.Year, l.Year)   AS Year
+FROM vm2 AS m
+FULL OUTER JOIN hm60 AS l
+  ON m.State = l.State AND m.Year = l.Year
+WHERE m.State IS NULL OR l.State IS NULL;
+-- Result: TN, 2024</code></pre>
+          <figcaption>In plain English: line up every state and year from both tables, keep the ones that appear in only one of them, and show only those. The answer was a single row: Tennessee, 2024.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3>A second finding from the same tables</h3>
+          <p>Averaged over 2022&ndash;2024, the busiest interstates per lane-mile were in the District of Columbia, Maryland, California, Hawaii and Delaware. 34 of the 52 entries were above 3 million vehicle-miles per lane-mile. Total traffic tells a different story: California, Texas and Florida lead.</p>
+        </div>
+
+        <figure class="chart">
+          <p class="chart-title">Busiest interstates per lane-mile, 2022&ndash;2024</p>
+          <p class="chart-units">Million vehicle-miles per lane-mile per year, averaged over 2022&ndash;2024. Bars start at zero.</p>
+          <ol class="bar-chart wide-labels" aria-label="Busiest interstates per lane-mile, average 2022 to 2024, in million vehicle-miles per lane-mile">
+            <li><span class="label">District of Columbia</span><span class="track"><span class="bar" style="width:100%"></span></span><span class="value">6.80</span></li>
+            <li><span class="label">Maryland</span><span class="track"><span class="bar" style="width:88.4%"></span></span><span class="value">6.01</span></li>
+            <li><span class="label">California</span><span class="track"><span class="bar" style="width:84.4%"></span></span><span class="value">5.74</span></li>
+            <li><span class="label">Hawaii</span><span class="track"><span class="bar" style="width:84.3%"></span></span><span class="value">5.73</span></li>
+            <li><span class="label">Delaware</span><span class="track"><span class="bar" style="width:82.4%"></span></span><span class="value">5.60</span></li>
+          </ol>
+          <figcaption><span class="source">Source: FHWA Highway Statistics, tables VM-2 (traffic) and HM-60 (lane-miles).</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="case-section" aria-labelledby="learned">
       <div class="wrap prose">
         <h2 id="learned">What I learned</h2>
-        <p>A gap in the data should stay visible. Counting Tennessee's missing 2024 value as zero would have pulled its three-year average below the 3.37 median and dropped it from the ranking.</p>
-        <p>A combined score rests on choices, such as weighting three ranks equally. Stating those choices next to the result lets a reader judge how far to trust it.</p>
+        <p>A gap in the data should stay visible. An inner join would have given a clean-looking result and quietly lost Tennessee 2024; the full outer join made the gap visible. Counting the missing value as zero would have pulled Tennessee's three-year average below the 3.37 median and dropped it from the ranking.</p>
+        <p>Choosing the grain and the key, one row per state per year identified by state code and year, is what let four sources with different row counts fit into one table. A join that runs without errors is not proof that it worked: zero duplicate keys and zero missing keys confirmed exactly one row for each state and year.</p>
+        <p>The measure shapes the ranking: per lane-mile, the District of Columbia and Maryland lead; by total traffic, California, Texas and Florida do. A combined score also rests on choices, such as weighting three ranks equally. Stating those choices next to the result lets a reader judge how far to trust it.</p>
         <p>The right ask is sized to the evidence: a ranking like this supports a feasibility study, not a decision to build.</p>
       </div>
     </section>
@@ -184,7 +318,8 @@
     <section class="case-section" aria-labelledby="credits">
       <div class="wrap credits">
         <h2 id="credits">Credits</h2>
-        <p>BADM 554 team project (AN2 Team 05) with Nathaniel Asugi (transit data), Duyen Nguyen (state finance data) and Sandra (Peihan) (population data). I sourced and analyzed the highway data and combined the four members' data as integrator.</p>
+        <p>BADM 554 team project (AN2 Team 05) with Nathaniel Asugi (transit data; wrote the shared data contract), Duyen Nguyen (state finance data; led the BigQuery deployment) and Sandra (Peihan) (population data; led the README). I sourced and analyzed the highway data and, as integrator, built the DuckDB warehouse and ran the integration and rebuild checks. The team used ChatGPT to organize notes and compare design options.</p>
+        <p>The missing-row check and the per-lane-mile comparison were my individual coursework for BADM 554. I used ChatGPT for setup help and checked the results myself.</p>
         <p>Sources: <a href="https://www.fhwa.dot.gov/policyinformation/statistics.cfm">FHWA Highway Statistics</a>, tables VM-2 and HM-60; FTA National Transit Database; U.S. Census Bureau population estimates and state government finances.</p>
       </div>
     </section>
