@@ -91,30 +91,30 @@
 
         <figure>
           <div class="table-wrap">
-            <table>
+            <table class="stack-table" role="table">
               <caption>Top 10 states: combined score (0&ndash;1) and its inputs. Traffic in million vehicle-miles per lane-mile per year; population growth in percent over two years.</caption>
-              <thead>
-                <tr>
-                  <th scope="col" class="num">Rank</th>
-                  <th scope="col">State</th>
-                  <th scope="col" class="num">Score</th>
-                  <th scope="col" class="num">Traffic per lane-mile</th>
-                  <th scope="col" class="num">Transit trips per person</th>
-                  <th scope="col" class="num">Debt to revenue</th>
-                  <th scope="col" class="num">Population growth</th>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col" class="num">Rank</th>
+                  <th role="columnheader" scope="col">State</th>
+                  <th role="columnheader" scope="col" class="num">Score</th>
+                  <th role="columnheader" scope="col" class="num">Traffic per lane-mile</th>
+                  <th role="columnheader" scope="col" class="num">Transit trips per person</th>
+                  <th role="columnheader" scope="col" class="num">Debt to revenue</th>
+                  <th role="columnheader" scope="col" class="num">Population growth</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr><td class="num">1</td><th scope="row">North Carolina</th><td class="num">0.86</td><td class="num">4.13</td><td class="num">4.6</td><td class="num">0.16</td><td class="num">3.2</td></tr>
-                <tr><td class="num">2</td><th scope="row">Tennessee</th><td class="num">0.85</td><td class="num">4.55</td><td class="num">2.9</td><td class="num">0.17</td><td class="num">2.7</td></tr>
-                <tr><td class="num">3</td><th scope="row">South Carolina</th><td class="num">0.83</td><td class="num">4.42</td><td class="num">1.5</td><td class="num">0.33</td><td class="num">3.8</td></tr>
-                <tr><td class="num">4</td><th scope="row">Alabama</th><td class="num">0.78</td><td class="num">3.49</td><td class="num">1.0</td><td class="num">0.25</td><td class="num">1.7</td></tr>
-                <tr><td class="num">5 (tie)</td><th scope="row">Indiana</th><td class="num">0.76</td><td class="num">3.92</td><td class="num">3.3</td><td class="num">0.15</td><td class="num">1.4</td></tr>
-                <tr><td class="num">5 (tie)</td><th scope="row">Florida</th><td class="num">0.76</td><td class="num">5.21</td><td class="num">8.1</td><td class="num">0.15</td><td class="num">3.8</td></tr>
-                <tr><td class="num">7</td><th scope="row">Texas</th><td class="num">0.72</td><td class="num">4.39</td><td class="num">6.6</td><td class="num">0.30</td><td class="num">4.0</td></tr>
-                <tr><td class="num">8</td><th scope="row">Georgia</th><td class="num">0.71</td><td class="num">4.89</td><td class="num">6.6</td><td class="num">0.21</td><td class="num">2.5</td></tr>
-                <tr><td class="num">9</td><th scope="row">Delaware</th><td class="num">0.65</td><td class="num">5.60</td><td class="num">7.8</td><td class="num">0.30</td><td class="num">2.9</td></tr>
-                <tr><td class="num">10</td><th scope="row">Missouri</th><td class="num">0.62</td><td class="num">3.41</td><td class="num">6.0</td><td class="num">0.16</td><td class="num">1.0</td></tr>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell" class="num" data-label="Rank">1</td><th role="rowheader" scope="row">North Carolina</th><td role="cell" class="num" data-label="Score">0.86</td><td role="cell" class="num" data-label="Traffic per lane-mile">4.13</td><td role="cell" class="num" data-label="Transit trips per person">4.6</td><td role="cell" class="num" data-label="Debt to revenue">0.16</td><td role="cell" class="num" data-label="Population growth">3.2</td></tr>
+                <tr role="row"><td role="cell" class="num" data-label="Rank">2</td><th role="rowheader" scope="row">Tennessee</th><td role="cell" class="num" data-label="Score">0.85</td><td role="cell" class="num" data-label="Traffic per lane-mile">4.55</td><td role="cell" class="num" data-label="Transit trips per person">2.9</td><td role="cell" class="num" data-label="Debt to revenue">0.17</td><td role="cell" class="num" data-label="Population growth">2.7</td></tr>
+                <tr role="row"><td role="cell" class="num" data-label="Rank">3</td><th role="rowheader" scope="row">South Carolina</th><td role="cell" class="num" data-label="Score">0.83</td><td role="cell" class="num" data-label="Traffic per lane-mile">4.42</td><td role="cell" class="num" data-label="Transit trips per person">1.5</td><td role="cell" class="num" data-label="Debt to revenue">0.33</td><td role="cell" class="num" data-label="Population growth">3.8</td></tr>
+                <tr role="row"><td role="cell" class="num" data-label="Rank">4</td><th role="rowheader" scope="row">Alabama</th><td role="cell" class="num" data-label="Score">0.78</td><td role="cell" class="num" data-label="Traffic per lane-mile">3.49</td><td role="cell" class="num" data-label="Transit trips per person">1.0</td><td role="cell" class="num" data-label="Debt to revenue">0.25</td><td role="cell" class="num" data-label="Population growth">1.7</td></tr>
+                <tr role="row"><td role="cell" class="num" data-label="Rank">5 (tie)</td><th role="rowheader" scope="row">Indiana</th><td role="cell" class="num" data-label="Score">0.76</td><td role="cell" class="num" data-label="Traffic per lane-mile">3.92</td><td role="cell" class="num" data-label="Transit trips per person">3.3</td><td role="cell" class="num" data-label="Debt to revenue">0.15</td><td role="cell" class="num" data-label="Population growth">1.4</td></tr>
+                <tr role="row"><td role="cell" class="num" data-label="Rank">5 (tie)</td><th role="rowheader" scope="row">Florida</th><td role="cell" class="num" data-label="Score">0.76</td><td role="cell" class="num" data-label="Traffic per lane-mile">5.21</td><td role="cell" class="num" data-label="Transit trips per person">8.1</td><td role="cell" class="num" data-label="Debt to revenue">0.15</td><td role="cell" class="num" data-label="Population growth">3.8</td></tr>
+                <tr role="row"><td role="cell" class="num" data-label="Rank">7</td><th role="rowheader" scope="row">Texas</th><td role="cell" class="num" data-label="Score">0.72</td><td role="cell" class="num" data-label="Traffic per lane-mile">4.39</td><td role="cell" class="num" data-label="Transit trips per person">6.6</td><td role="cell" class="num" data-label="Debt to revenue">0.30</td><td role="cell" class="num" data-label="Population growth">4.0</td></tr>
+                <tr role="row"><td role="cell" class="num" data-label="Rank">8</td><th role="rowheader" scope="row">Georgia</th><td role="cell" class="num" data-label="Score">0.71</td><td role="cell" class="num" data-label="Traffic per lane-mile">4.89</td><td role="cell" class="num" data-label="Transit trips per person">6.6</td><td role="cell" class="num" data-label="Debt to revenue">0.21</td><td role="cell" class="num" data-label="Population growth">2.5</td></tr>
+                <tr role="row"><td role="cell" class="num" data-label="Rank">9</td><th role="rowheader" scope="row">Delaware</th><td role="cell" class="num" data-label="Score">0.65</td><td role="cell" class="num" data-label="Traffic per lane-mile">5.60</td><td role="cell" class="num" data-label="Transit trips per person">7.8</td><td role="cell" class="num" data-label="Debt to revenue">0.30</td><td role="cell" class="num" data-label="Population growth">2.9</td></tr>
+                <tr role="row"><td role="cell" class="num" data-label="Rank">10</td><th role="rowheader" scope="row">Missouri</th><td role="cell" class="num" data-label="Score">0.62</td><td role="cell" class="num" data-label="Traffic per lane-mile">3.41</td><td role="cell" class="num" data-label="Transit trips per person">6.0</td><td role="cell" class="num" data-label="Debt to revenue">0.16</td><td role="cell" class="num" data-label="Population growth">1.0</td></tr>
               </tbody>
             </table>
           </div>

@@ -890,3 +890,71 @@ td.num { white-space: nowrap; }
 /* Home: short list of university projects */
 .project-list { padding-left: 1.2rem; }
 .project-list li { margin-bottom: 0.6rem; }
+
+/* ---------- Stacked table: one card per row on small screens ----------
+   Each body cell carries data-label with its column name. ARIA roles on the
+   table keep it announced as a table after the display change. */
+
+@media (max-width: 44rem) {
+  .stack-table,
+  .stack-table caption,
+  .stack-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .stack-table caption { padding-bottom: 1rem; }
+
+  .stack-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    margin-bottom: 1rem;
+    padding: 0.9rem 1.1rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 2px;
+  }
+
+  .stack-table tbody th {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 0 0 0.4rem;
+    border-bottom: 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  /* Label above value, two cells per line */
+  .stack-table tbody td {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.45rem 0;
+    text-align: left;
+    font-weight: 600;
+    white-space: normal;
+  }
+
+  .stack-table tbody td:nth-last-child(-n+2) { border-bottom: 0; }
+
+  .stack-table tbody td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+}
