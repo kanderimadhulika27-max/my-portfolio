@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoLens: know what's behind the label | Madhulika Kanderi</title>
+  <meta name="description" content="A web app that turns a photo of a product label into a simple sustainability rating.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../">Madhulika Kanderi</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <a class="back-link" href="../#work">&larr; All work</a>
+    </div>
+
+    <header class="case-header">
+      <div class="wrap">
+        <p class="eyebrow">App &middot; Sustainability</p>
+        <h1>EcoLens: know what's behind the label</h1>
+        <p class="lede">A web app that turns a photo of a product label into a simple sustainability rating.</p>
+        <ul class="case-meta">
+          <li><strong>When:</strong> January&ndash;May 2025</li>
+          <li><strong>Where:</strong> Mahindra University</li>
+          <li><strong>My role:</strong> design, front end, API integration and scoring</li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="note">
+        <p><strong>Status:</strong> a student project. Scores are AI-generated estimates, not verified product ratings or health advice.</p>
+      </div>
+    </div>
+
+    <section class="case-section" aria-labelledby="question">
+      <div class="wrap prose">
+        <h2 id="question">The question</h2>
+        <p>How can a shopper quickly understand the environmental, nutritional and safety information on a label?</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="did">
+      <div class="wrap prose">
+        <h2 id="did">What I built</h2>
+        <p>A web app in React, TypeScript and Tailwind CSS with cloud-integrated APIs. Users upload a product photo, AI extracts the details, and the app returns a score and grade. It also scans bills, saves favorites and suggests alternatives.</p>
+        <p>I built all of it: the design, the front end, the API integration and the scoring.</p>
+        <p><a href="https://ecolens-six.vercel.app/">Open EcoLens</a> (ecolens-six.vercel.app)</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="work">
+      <div class="wrap">
+        <h2 id="work">The work</h2>
+
+        <div class="prose">
+          <p>A walkthrough of one real scan: a sachet of Del Monte Tomato Ketchup.</p>
+        </div>
+
+        <ol class="walkthrough">
+          <li>
+            <figure>
+              <img class="screenshot" src="../images/ecolens-home.jpg" width="1400" height="704" loading="lazy"
+                   alt="EcoLens landing page. The headline reads 'Discover a Greener Way to Shop with EcoLens', with Get Started and Learn More buttons and a phone showing a product label being photographed.">
+              <figcaption><strong>1. The landing page.</strong> Upload a product image to get sustainability, nutrition and safety information.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img class="screenshot" src="../images/ecolens-dashboard.jpg" width="1400" height="722" loading="lazy"
+                   alt="EcoLens dashboard titled 'Your Scanned Products', with a search box and a Scan New button. One card shows a photo of the Del Monte Tomato Ketchup label, an orange grade D badge and 'Score: 53/100'.">
+              <figcaption><strong>2. The scanned product on the dashboard.</strong> The ketchup gets a grade D and a score of 53 out of 100.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img class="screenshot" src="../images/ecolens-product.jpg" width="1400" height="1063" loading="lazy"
+                   alt="EcoLens product page for Del Monte Tomato Ketchup: a photo of the sachet, then type food, weight 0.008 kg, country of sale India, the full ingredient list, nutrition facts (sugar 2 g, protein 0 g, energy 10 kcal) and a note that the packaging is non-recyclable.">
+              <figcaption><strong>3. Details read from the label.</strong> Ingredients, nutrition and packaging, taken from the photo.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img class="screenshot" src="../images/ecolens-score.jpg" width="827" height="1161" loading="lazy"
+                   alt="EcoLens scores: total 53, carbon footprint 60, nutrition 50, ingredient safety 70, packaging sustainability 30, and grade D. Below, an alternative card suggests Heinz Tomato Ketchup with grade C and a score of 65 out of 100.">
+              <figcaption><strong>4. The score breakdown and a suggested alternative.</strong></figcaption>
+            </figure>
+          </li>
+        </ol>
+
+        <figure class="chart">
+          <p class="chart-title">Del Monte Tomato Ketchup: EcoLens scores</p>
+          <p class="chart-units">Score out of 100. Higher is better. Total 53, grade D.</p>
+          <ol class="bar-chart wide-labels" aria-label="EcoLens scores for Del Monte Tomato Ketchup, out of 100">
+            <li><span class="label">Ingredient safety</span><span class="track"><span class="bar" style="width:70%"></span></span><span class="value">70</span></li>
+            <li><span class="label">Carbon footprint</span><span class="track"><span class="bar" style="width:60%"></span></span><span class="value">60</span></li>
+            <li><span class="label">Nutrition</span><span class="track"><span class="bar" style="width:50%"></span></span><span class="value">50</span></li>
+            <li><span class="label">Packaging sustainability</span><span class="track"><span class="bar" style="width:30%"></span></span><span class="value">30</span></li>
+          </ol>
+          <p class="chart-note">Bars start at zero; the scale runs to 100. Packaging scores lowest; the product page lists the sachet as non-recyclable.</p>
+          <figcaption><span class="source">Source: EcoLens scan in the screenshots above.</span></figcaption>
+        </figure>
+
+        <figure>
+          <div class="table-wrap">
+            <table>
+              <caption>The scanned product and the alternative EcoLens suggested.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col" class="num">Score</th>
+                  <th scope="col" class="num">Grade</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Del Monte Tomato Ketchup (scanned)</th><td class="num">53</td><td class="num">D</td></tr>
+                <tr><th scope="row">Heinz Tomato Ketchup (suggested)</th><td class="num">65</td><td class="num">C</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <div class="prose">
+          <h3>Limits</h3>
+          <ul>
+            <li>Scores are AI-generated estimates from a student project, not verified product ratings or health advice.</li>
+            <li>They depend on how well the label is read.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <a class="back-link" href="../#work">&larr; All work</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; Madhulika Kanderi</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -29,3 +29,53 @@ Follow-up answers: work on a separate branch (I merge it myself); program is Bus
 - `.gitignore`: keeps `portfolio-content.md` out of the repository.
 
 Not in this session: the other work pages and the CSV files. The home grid lists only the two pages built so far.
+
+## 2026-12-17: three more work pages
+
+**Tool:** Claude Code (cloud session), model Claude Opus 5.5.
+
+### Request
+
+> Read AGENT_LOG.md and match the existing design. Using the attached portfolio-content.md, add item 1 (Where should the next interstate go?), item 3 (Four datasets, one warehouse) and item 6 (When counting goes wrong), each with its own page and a card on the home page. Make one commit per item. Draw charts from the attached CSVs with titles, units and a source line, readable on a phone. Show Indiana and Florida tied for fifth, and Tennessee 2024 as missing, not zero. Put item 1 first in the Work grid. Do not commit portfolio-content.md. Update AGENT_LOG.md with this request and what changed.
+
+Attached: the content file, `top10_states_combined_score.csv` and `interstate_demand_capacity_2022_2024.csv`.
+
+### What changed
+
+- `work/next-interstate.html`: "Where should the next interstate go?". A bar chart of the top-10 combined scores, with Indiana and Florida both shown at fifth (0.76) and the next rank shown as seventh; a table of the scores and inputs; and a chart of traffic per lane-mile for North Carolina, Tennessee and South Carolina, 2022-2024, with a dashed line at the 3.37 median. Tennessee 2024 is drawn as an empty, hatched slot labelled "Missing", not as a zero bar. Also the recommendation, the limits and the team credits. Chart values are copied from the two CSV files and rounded to two decimals.
+- `work/four-datasets.html`: "Four datasets, one warehouse". A diagram of the four handoffs (highway 156, population 156, transit 168, finance 150 rows) flowing into one state-year table of 156 rows, a row-count table, and the four checks, each at 0.
+- `work/counting.html`: "When counting goes wrong: 1,000 films, 2,367 rows". A diagram of Blanket Beverly becoming three rows, a chart of 1,000 distinct films against the 2,367 summed category counts, and a chart of the five largest categories.
+- `index.html`: three new cards. The Work grid now runs: next interstate, missing row, four datasets, Ekin, counting.
+- `css/style.css`: shared chart styles (title, units line, source line, reference line, missing-value slot, narrow and wide label columns), the merge and fan-out diagrams, and the checklist.
+
+Every chart has a title, a units line and a source line, and was checked in a phone-sized and a desktop browser for overflow and overlapping labels.
+
+The content file gives no "What I learned" text for items 1 and 3. Those sections were drafted from the facts in the file (the Tennessee gap, the equal weighting, the key and the checks) and should be rewritten in my own words. `portfolio-content.md` and the CSV files were not committed.
+
+## 2026-12-17: Kellton, EcoLens and the projects list
+
+**Tool:** Claude Code (cloud session), model Claude Opus 5.5.
+
+### Request
+
+> Read AGENT_LOG.md and match the existing design. Using content.md, add the Kellton experience entry, the Mahindra University projects list, and work pages and home cards for EcoLens and Kellton. Make one commit for each part. For EcoLens, my teammates were [names, or "none"] and my part was [what you did]. Also fix the top-10 table on next-interstate.html: on a phone its columns and caption are cut off, so show each state as a stacked card on small screens. Don't commit content.md. Test every page at 375 and 1440 pixels, then update AGENT_LOG.md.
+
+Attached: the content file and four EcoLens screenshots.
+
+Follow-up answers: the EcoLens placeholders were still in the request, so I was asked. Answers: leave the team credit off; my part was all of it (design, front end, API integration and scoring). The Kellton "Ageing pop-up feature" had no "what it lets people do" text, so that row is left out.
+
+### What changed
+
+- `index.html`: Kellton Tech Solutions internship (Intern, Delivery, February-August 2026) added above the 2024 internship. A "Projects at Mahindra University" list after Leadership: EcoLens (linked to its page), the carbon footprint calculator and the biker-safety interface study. Two new Work cards at the end of the grid: EcoLens, then Kellton.
+- `work/ecolens.html`: "EcoLens: know what's behind the label". The question, what I built and my role, a link to the live app, a four-step walkthrough of the Del Monte Tomato Ketchup scan with the four screenshots, a bar chart of the four scores out of 100 (title, units and source line), a table comparing it with the suggested Heinz alternative (53, D against 65, C), and the limits. A status note says the scores are AI-generated estimates, not verified ratings or health advice. No team credit, as asked.
+- `images/ecolens-home.jpg`, `ecolens-dashboard.jpg`, `ecolens-product.jpg`, `ecolens-score.jpg`: the screenshots I supplied.
+- `work/kellton.html`: "Building features for an enterprise project management tool". A "What I built / What it lets people do" table of five features, the Jira migration and quality work, a four-step diagram (understand the request, build, test with QA, prepare for release), what I learned and the credit. The note says it is in my own words and that no screenshots or code are shown because the product belongs to the company.
+- `work/next-interstate.html` and `css/style.css`: below 44rem the top-10 table becomes one card per state, with the state as the heading and each value under its column name in two columns. The caption now wraps above the cards instead of being cut off. ARIA roles keep it read as a table. Wider screens keep the normal table.
+- `css/style.css`: also styles for the screenshot walkthrough, the two-column feature table and the projects list.
+- `.gitignore`: also keeps `content.md` out of the repository.
+
+### Testing
+
+Every page (home and all eight work pages) was loaded in Chromium at 375 and 1440 pixels wide. No page scrolls sideways, no image fails to load and no element runs off the screen. The stacked table was also checked at 320 and 700 pixels. The only thing wider than the phone screen is the SQL code block on the missing-row page, which scrolls inside its own box as before.
+
+`content.md` was not committed.

@@ -602,3 +602,359 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .wrap.credits > * {
   max-width: var(--measure);
 }
+
+/* ---------- Charts: title, units and source ---------- */
+
+.chart { max-width: 40rem; }
+
+.chart-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.2rem;
+}
+
+.chart-units {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.chart-note {
+  font-size: 0.92rem;
+  margin: 0.75rem 0 0;
+}
+
+.chart .source { display: block; margin-top: 0.35rem; }
+
+/* Bars that need less emphasis than the accent */
+.bar-chart .bar.soft { background: #6b8a7a; }
+
+/* Small multiples: one group of bars per state */
+
+.chart-group + .chart-group { margin-top: 1.25rem; }
+
+.chart-group-label {
+  font-weight: 600;
+  font-size: 0.98rem;
+  margin: 0 0 0.2rem;
+}
+
+/* Reference line (for example a median) drawn through every track.
+   Set --ref on the list as a percentage of the track width. */
+.bar-chart.has-ref .track::after {
+  content: "";
+  position: absolute;
+  left: var(--ref);
+  top: -0.4rem;
+  bottom: -0.4rem;
+  border-left: 2px dashed var(--text);
+  z-index: 0;
+}
+
+.ref-key {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  margin: 0 0 1rem;
+}
+
+.ref-key::before {
+  content: "";
+  width: 0;
+  height: 1.1rem;
+  border-left: 2px dashed var(--text);
+}
+
+/* A missing value: an empty track with a label, never a zero-length bar */
+.bar-chart .missing-text {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 0.1rem 0.4rem 0.1rem 0;
+  white-space: nowrap;
+}
+
+.bar-chart .track.is-missing {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    var(--rule) 5px 7px
+  );
+  border-radius: 0 4px 4px 0;
+}
+
+/* Wider label column for charts with longer labels */
+.bar-chart.wide-labels li { grid-template-columns: 11rem minmax(0, 1fr) 3rem; }
+
+@media (max-width: 30rem) {
+  .bar-chart.wide-labels li { grid-template-columns: 7.5rem minmax(0, 1fr) 2.6rem; }
+}
+
+/* Narrow label column for short labels such as years */
+.bar-chart.short-labels li { grid-template-columns: 3.25rem minmax(0, 1fr) 3rem; }
+
+td.num { white-space: nowrap; }
+
+/* ---------- Merge diagram: several sources into one table ---------- */
+
+.merge {
+  max-width: 48rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.merge-sources {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.merge-sources li,
+.merge-target {
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.merge-sources strong,
+.merge-target strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+.merge-sources span,
+.merge-target span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.merge-arrow {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 0.9rem;
+}
+
+.merge-arrow::before {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.merge-target {
+  border: 2px solid var(--accent);
+  border-top-width: 3px;
+  max-width: 24rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .merge-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Checklist of passed checks */
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  max-width: var(--measure);
+}
+
+.check-list li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.check-list li::before {
+  content: "\2713";
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.check-list .count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ---------- Fan-out diagram: one record becomes several rows ---------- */
+
+.fanout {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) 3rem minmax(0, 20rem);
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 40rem;
+}
+
+.fanout-source {
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 2px;
+}
+
+.fanout-source strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+
+.fanout-source span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.fanout-arrow {
+  display: flex;
+  justify-content: center;
+}
+
+.fanout-arrow::before {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.fanout table { min-width: 0; width: 100%; background: var(--surface); }
+.fanout th, .fanout td { padding-left: 0.75rem; }
+
+@media (max-width: 36rem) {
+  .fanout { grid-template-columns: 1fr; }
+  .fanout-arrow::before { transform: rotate(135deg); }
+}
+
+/* Bar chart with wider value column, for numbers like 2,367 */
+.bar-chart.wide-values li { grid-template-columns: 11rem minmax(0, 1fr) 3.5rem; }
+
+@media (max-width: 30rem) {
+  .bar-chart.wide-values li { grid-template-columns: 7.5rem minmax(0, 1fr) 3.2rem; }
+}
+
+/* ---------- Walkthrough: numbered screenshots ---------- */
+
+.walkthrough {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  align-items: start;
+}
+
+.walkthrough figure { margin: 0; }
+
+.screenshot {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+@media (max-width: 44rem) {
+  .walkthrough { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* Two-column text table that fills the reading width */
+.feature-table { width: 100%; max-width: 48rem; min-width: 0; }
+.feature-table tbody th { font-weight: 600; }
+
+/* Home: short list of university projects */
+.project-list { padding-left: 1.2rem; }
+.project-list li { margin-bottom: 0.6rem; }
+
+/* ---------- Stacked table: one card per row on small screens ----------
+   Each body cell carries data-label with its column name. ARIA roles on the
+   table keep it announced as a table after the display change. */
+
+@media (max-width: 44rem) {
+  .stack-table,
+  .stack-table caption,
+  .stack-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .stack-table caption { padding-bottom: 1rem; }
+
+  .stack-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    margin-bottom: 1rem;
+    padding: 0.9rem 1.1rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 2px;
+  }
+
+  .stack-table tbody th {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 0 0 0.4rem;
+    border-bottom: 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  /* Label above value, two cells per line */
+  .stack-table tbody td {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.45rem 0;
+    text-align: left;
+    font-weight: 600;
+    white-space: normal;
+  }
+
+  .stack-table tbody td:nth-last-child(-n+2) { border-bottom: 0; }
+
+  .stack-table tbody td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+}
