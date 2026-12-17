@@ -111,3 +111,36 @@ The previous pull request had been merged, so the branch was restarted from the 
 Every page (home and the five work pages) was loaded in Chromium at 375, 768 and 1440 pixels: no sideways scrolling, no broken images and nothing running off the screen. All 71 links and image paths were checked: every internal page, image and `#anchor` target exists, and every `aria-labelledby` points to an element on the page. External links: the EcoLens app and the Ekin team site answered normally (200). LinkedIn answered 999, its usual reply to automated requests, and the FHWA site closed the connection, so those two could not be checked from here and should be opened in a browser.
 
 The "What I learned" text on the interstate page still includes paragraphs drafted in an earlier session from the facts in the content file; those should be rewritten in my own words.
+
+## 2026-12-17: taxi trips, pipeline, this website, and card previews
+
+**Tool:** Claude Code (cloud session), model Claude Opus 5.5.
+
+### Request
+
+> Read AGENT_LOG.md and match the existing design. Using the attached final-session-content.md, add the three new work pages and their home page cards, with one commit per page. Don't commit the content file.
+>
+> Then improve the design in separate commits: give each home page card a small preview image or simple chart from its own page, and add [one change you want].
+>
+> Finally, test every page at 375, 768 and 1440 pixels. Fix broken links, typos, cut-off text and placeholder text. Check every number against the content file, update AGENT_LOG.md and push the branch.
+
+The "[one change you want]" slot was read as leaving the choice to Claude Code. It chose previous and next links between the work pages (see below); that commit can be reverted on its own.
+
+### What changed
+
+- `work/taxi-trips.html`: "The taxi trips that went missing". The question, the inner and left joins, a table of the five results (36,256,539 trips; 35,747,183 and 36,258,340 rows after the joins; 511,157 trips with no pickup zone, about 1.4%; $18,230,612.37 charged on them), the SQL excerpt with a plain-English note, the 1,801 extra rows caused by zone 103 (three times) and zone 56 (twice), a bar chart of the ten pickup zones with the highest total charged in millions of dollars (JFK Airport 104.6 down to Murray Hill 20.1), the limit, what I learned and the ChatGPT credit. The SQL is the same query with one line split so it fits a phone.
+- `work/pipeline.html`: "The pipeline that doubled its own revenue". A bar chart and a table of the four runs (rows, distinct rentals, revenue: 67,416.51 and 134,833.02 dollars), the clue, the cause and the fix, a side-by-side diagram of the original and fixed load steps, the rebuild check (599 customers, 1,000 films, 41 dates, 16,044 rentals), what I learned and the credit. On phones the table turns into one card per run, like the top-10 table.
+- `work/this-website.html`: "Building this website with a coding agent". The question, my role, a five-round timeline taken from this log and the commit history, desktop and phone screenshots of the home page (`images/home-desktop.jpg`, `images/home-phone.jpg`, taken after the other changes), what I learned and a link to the public repository. No link to the course repository.
+- `index.html`: three new cards at the end of the Work grid: taxi trips, pipeline, this website.
+- Card previews: each home card now shows a small preview above its title. Interstate, counting, taxi and pipeline show two or three bars from the page's main chart with a short title, units and a source line; Ekin and EcoLens show a cropped picture (`images/thumbs/ekin.jpg`, `images/thumbs/ecolens.jpg`, smaller copies of the existing images); Kellton shows its four steps and this website its five rounds. The previews come after the card text in the HTML and are hidden from screen readers, because the full version is on each page.
+- Claude Code's choice: previous and next links at the foot of every work page, in the order of the Work grid, so a reader can go through all eight pages without returning to the home page.
+- `work/ekin.html`: "analyser" changed to "analyzer" in the sketch caption and alt text, to match the page text.
+- `css/style.css`: styles for the dollar-value chart column, the compare diagram, the timeline, the card previews, the previous/next links, the screenshot pair, and stacked tables with an odd number of values.
+
+### Testing
+
+Every page (home and the eight work pages) was loaded in Chromium at 375, 768 and 1440 pixels: no sideways scrolling, no broken images, no element off the screen and no text cut off. The new charts, tables and diagrams were also checked by eye at 375 pixels. All 119 links and image paths resolve, every `#anchor` and `aria-labelledby` target exists and no page has a repeated id. External links: the EcoLens app, the Ekin team site, the repository and its AGENT_LOG.md answered 200. LinkedIn (999) and the FHWA site (connection closed) block automated checks again and should be opened in a browser. A search for placeholder text (TODO, brackets, lorem) found none.
+
+Every number on the three new pages and in the new previews was compared with the content file; all match. The only other numbers are "BADM 554" and the "top-10" table named in the timeline. The 1,801 extra rows also check out: 36,258,340 − 36,256,539 = 1,801, and 35,747,183 − (36,256,539 − 511,157) = 1,801.
+
+The content file was not committed.

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building this website with a coding agent | Madhulika Kanderi</title>
+  <meta name="description" content="How I planned, directed and improved this site over several rounds.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../">Madhulika Kanderi</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <a class="back-link" href="../#work">&larr; All work</a>
+    </div>
+
+    <header class="case-header">
+      <div class="wrap">
+        <p class="eyebrow">Web &middot; Technology</p>
+        <h1>Building this website with a coding agent</h1>
+        <p class="lede">How I planned, directed and improved this site over several rounds.</p>
+        <ul class="case-meta">
+          <li><strong>Built with:</strong> HTML, CSS and JavaScript, no build step</li>
+          <li><strong>Coding agent:</strong> Claude Code</li>
+          <li><strong>Hosting:</strong> GitHub Pages</li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="case-section" aria-labelledby="question">
+      <div class="wrap prose">
+        <h2 id="question">The question</h2>
+        <p>How do you get a site you're happy with when an AI agent writes the code?</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="role">
+      <div class="wrap prose">
+        <h2 id="role">My role</h2>
+        <p>I chose the projects and supplied the material, decided what to change, reviewed and merged each pull request, and made some edits directly on GitHub.</p>
+        <p>Claude Code wrote most of the code. A Claude chat helped me draft text, check data and write prompts.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="rounds">
+      <div class="wrap">
+        <h2 id="rounds">Five rounds</h2>
+
+        <div class="prose">
+          <p>Each round started with a written request, and its changes came back as a pull request for me to review. Every request and change is recorded in the site's <a href="https://github.com/kanderimadhulika27-max/my-portfolio/blob/main/AGENT_LOG.md">agent log</a>.</p>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <p class="timeline-head">Home page, shared design and first project pages</p>
+            <p>The home page with About, Work and Contact, the shared styles with a small-screen menu, and the first two work pages.</p>
+          </li>
+          <li>
+            <p class="timeline-head">Three data pages with charts</p>
+            <p>Every chart got a title, a units line and a source line, and was checked on a phone-sized screen.</p>
+          </li>
+          <li>
+            <p class="timeline-head">Internship and EcoLens pages, and a table that becomes cards on phones</p>
+            <p>A wide table of the top-10 states was cut off on a phone, so below a set width each state now shows as its own card.</p>
+          </li>
+          <li>
+            <p class="timeline-head">Three cards, one project</p>
+            <p>I noticed three cards came from one project, so I had them merged into one page. The phone menu, diagram labels and SQL block were also fixed.</p>
+          </li>
+          <li>
+            <p class="timeline-head">This round: new pages and design changes</p>
+            <p>Pages on the taxi trips, the pipeline and this website, a small preview on every home page card, and links between the work pages.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="result">
+      <div class="wrap">
+        <h2 id="result">The home page today</h2>
+
+        <div class="shot-pair">
+          <figure>
+            <img class="screenshot" src="../images/home-desktop.jpg" width="1440" height="900" loading="lazy"
+                 alt="The top of the home page on a desktop screen: the name Madhulika Kanderi in a large serif, a short introduction, and the start of the About section with tools and methods in a side column.">
+            <figcaption>Desktop, 1440 pixels wide.</figcaption>
+          </figure>
+          <figure>
+            <img class="screenshot" src="../images/home-phone.jpg" width="750" height="1624" loading="lazy"
+                 alt="The top of the home page on a phone: the Menu button in the header, the name and the introduction in one narrow column.">
+            <figcaption>Phone, 375 pixels wide.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="learned">
+      <div class="wrap prose">
+        <h2 id="learned">What I learned</h2>
+        <p>Clear, specific requests work better than broad ones, and checking every page on a small screen finds problems that are easy to miss on a laptop.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="links">
+      <div class="wrap credits">
+        <h2 id="links">Links</h2>
+        <p>The code and the full history are in the public repository: <a href="https://github.com/kanderimadhulika27-max/my-portfolio">github.com/kanderimadhulika27-max/my-portfolio</a>.</p>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="More work">
+      <div class="wrap">
+        <a class="pager-prev" href="pipeline.html"><span>Previous</span>The pipeline that doubled its own revenue</a>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <a class="back-link" href="../#work">&larr; All work</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; Madhulika Kanderi</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
