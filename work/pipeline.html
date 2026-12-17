@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The pipeline that doubled its own revenue | Madhulika Kanderi</title>
+  <meta name="description" content="Finding and fixing a data load that counted every sale again each time it ran.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../">Madhulika Kanderi</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <a class="back-link" href="../#work">&larr; All work</a>
+    </div>
+
+    <header class="case-header">
+      <div class="wrap">
+        <p class="eyebrow">Data engineering</p>
+        <h1>The pipeline that doubled its own revenue</h1>
+        <p class="lede">Finding and fixing a data load that counted every sale again each time it ran.</p>
+        <ul class="case-meta">
+          <li><strong>Context:</strong> individual coursework, BADM 554</li>
+          <li><strong>Tools:</strong> Python, DuckDB, SQL</li>
+          <li><strong>Data:</strong> Pagila sample film-rental database, course version</li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="case-section" aria-labelledby="question">
+      <div class="wrap prose">
+        <h2 id="question">The question</h2>
+        <p>Why did revenue double when nothing new had been sold?</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="happened">
+      <div class="wrap">
+        <h2 id="happened">What happened</h2>
+
+        <div class="prose">
+          <p>I ran the same pipeline twice on unchanged data. On the second run of the original version, revenue went from $67,416.51 to $134,833.02.</p>
+        </div>
+
+        <figure class="chart">
+          <p class="chart-title">Revenue after each run, original and fixed pipeline</p>
+          <p class="chart-units">Total revenue in the fact table, in dollars. Bars start at zero. The data did not change between runs.</p>
+          <ol class="bar-chart wide-labels money-values" aria-label="Revenue after each run of the original and fixed pipeline, in dollars">
+            <li><span class="label">Original, run 1</span><span class="track"><span class="bar" style="width:50%"></span></span><span class="value">67,416.51</span></li>
+            <li><span class="label">Original, run 2</span><span class="track"><span class="bar soft" style="width:100%"></span></span><span class="value">134,833.02</span></li>
+            <li><span class="label">Fixed, run 1</span><span class="track"><span class="bar" style="width:50%"></span></span><span class="value">67,416.51</span></li>
+            <li><span class="label">Fixed, run 2</span><span class="track"><span class="bar" style="width:50%"></span></span><span class="value">67,416.51</span></li>
+          </ol>
+          <figcaption><span class="source">Source: Pagila sample film-rental database, course version.</span></figcaption>
+        </figure>
+
+        <figure>
+          <div class="table-wrap">
+            <table class="stack-table odd-cells" role="table">
+              <caption>Fact table after each run</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">Run</th>
+                  <th role="columnheader" scope="col" class="num">Rows</th>
+                  <th role="columnheader" scope="col" class="num">Distinct rentals</th>
+                  <th role="columnheader" scope="col" class="num">Revenue ($)</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th role="rowheader" scope="row">Original, run 1</th><td role="cell" class="num" data-label="Rows">16,044</td><td role="cell" class="num" data-label="Distinct rentals">16,044</td><td role="cell" class="num" data-label="Revenue ($)">67,416.51</td></tr>
+                <tr role="row"><th role="rowheader" scope="row">Original, run 2</th><td role="cell" class="num" data-label="Rows"><strong>32,088</strong></td><td role="cell" class="num" data-label="Distinct rentals">16,044</td><td role="cell" class="num" data-label="Revenue ($)"><strong>134,833.02</strong></td></tr>
+                <tr role="row"><th role="rowheader" scope="row">Fixed, run 1</th><td role="cell" class="num" data-label="Rows">16,044</td><td role="cell" class="num" data-label="Distinct rentals">16,044</td><td role="cell" class="num" data-label="Revenue ($)">67,416.51</td></tr>
+                <tr role="row"><th role="rowheader" scope="row">Fixed, run 2</th><td role="cell" class="num" data-label="Rows">16,044</td><td role="cell" class="num" data-label="Distinct rentals">16,044</td><td role="cell" class="num" data-label="Revenue ($)">67,416.51</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="clue">
+      <div class="wrap">
+        <h2 id="clue">The clue and the cause</h2>
+
+        <div class="prose">
+          <p><strong>The clue:</strong> rows and revenue doubled, but the number of distinct rentals did not. The same rentals were being added again.</p>
+          <p><strong>The cause:</strong> the load created the fact table only if it didn't exist, then inserted every rental on every run.</p>
+          <p><strong>The fix:</strong> drop and recreate the table before loading it, so each run starts clean.</p>
+        </div>
+
+        <figure>
+          <div class="compare" role="group" aria-labelledby="compare-cap">
+            <div class="compare-col">
+              <p class="compare-head">Original load</p>
+              <ol>
+                <li>Create the fact table only if it doesn't exist</li>
+                <li>Insert every rental</li>
+              </ol>
+              <p class="compare-result">Run 2 keeps run 1's rows and adds them again: 32,088 rows</p>
+            </div>
+            <div class="compare-col is-fixed">
+              <p class="compare-head">Fixed load</p>
+              <ol>
+                <li>Drop the fact table and create it again</li>
+                <li>Insert every rental</li>
+              </ol>
+              <p class="compare-result">Every run starts clean: 16,044 rows</p>
+            </div>
+          </div>
+          <figcaption id="compare-cap">The two versions of the load step, side by side. Only the first step changed.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="checked">
+      <div class="wrap">
+        <h2 id="checked">How I checked it</h2>
+
+        <div class="prose">
+          <p>I ran the fixed pipeline twice and got the same results. With the reference version provided in the course, I also deleted the warehouse, rebuilt it from saved files and got the same counts.</p>
+        </div>
+
+        <ul class="check-list">
+          <li><span>Customers</span><span class="count">599</span></li>
+          <li><span>Films</span><span class="count">1,000</span></li>
+          <li><span>Dates</span><span class="count">41</span></li>
+          <li><span>Rentals</span><span class="count">16,044</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="learned">
+      <div class="wrap prose">
+        <h2 id="learned">What I learned</h2>
+        <p>A pipeline should be safe to run twice. Comparing total rows with distinct rentals is a quick way to spot duplicates.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="credits">
+      <div class="wrap credits">
+        <h2 id="credits">Credits</h2>
+        <p>Individual coursework for BADM 554, based on an instructor-provided exercise with a deliberately broken pipeline.</p>
+        <p>I wrote my prediction of the cause before using AI, then used ChatGPT to help with the fix.</p>
+        <p>Data: Pagila sample film-rental database, course version.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <a class="back-link" href="../#work">&larr; All work</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; Madhulika Kanderi</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
