@@ -302,12 +302,15 @@
         </figure>
 
         <figure>
-          <pre><code>SELECT COALESCE(m.State, l.State) AS State,
-       COALESCE(m.Year, l.Year)   AS Year
+          <pre class="sql"><code>SELECT
+  COALESCE(m.State, l.State) AS State,
+  COALESCE(m.Year, l.Year) AS Year
 FROM vm2 AS m
 FULL OUTER JOIN hm60 AS l
-  ON m.State = l.State AND m.Year = l.Year
-WHERE m.State IS NULL OR l.State IS NULL;
+  ON m.State = l.State
+ AND m.Year = l.Year
+WHERE m.State IS NULL
+   OR l.State IS NULL;
 -- Result: TN, 2024</code></pre>
           <figcaption>In plain English: line up every state and year from both tables, keep the ones that appear in only one of them, and show only those. The answer was a single row: Tennessee, 2024.</figcaption>
         </figure>
