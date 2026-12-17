@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where should the next interstate go? | Madhulika Kanderi</title>
+  <meta name="description" content="A ranking of the U.S. states that most need a new interstate and are most able to build one.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../">Madhulika Kanderi</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <a class="back-link" href="../#work">&larr; All work</a>
+    </div>
+
+    <header class="case-header">
+      <div class="wrap">
+        <p class="eyebrow">Data &middot; Business</p>
+        <h1>Where should the next interstate go?</h1>
+        <p class="lede">A ranking of the U.S. states that most need a new interstate and are most able to build one.</p>
+        <ul class="case-meta">
+          <li><strong>Context:</strong> BADM 554 team project (AN2 Team 05)</li>
+          <li><strong>Stakeholder:</strong> U.S. Department of Transportation</li>
+          <li><strong>My role:</strong> highway data and integration</li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="case-section" aria-labelledby="question">
+      <div class="wrap prose">
+        <h2 id="question">The question</h2>
+        <p>If the U.S. Department of Transportation were to fund a new interstate, which states need one most, and which are most able to build one?</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="did">
+      <div class="wrap prose">
+        <h2 id="did">What I did</h2>
+        <p>I sourced and analyzed the highway data and, as integrator, combined the four team members' data. The ranking works in three steps:</p>
+        <ol>
+          <li><strong>Measure need</strong> as interstate traffic per lane-mile, averaged over 2022&ndash;2024.</li>
+          <li><strong>Keep the busiest half:</strong> states at or above the median of 3.37 million vehicle-miles per lane-mile per year. That leaves 25 of the 50 states.</li>
+          <li><strong>Score ability to build</strong> by averaging three percentile ranks: fewer transit trips per person, lower state debt relative to revenue, and faster population growth.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="work">
+      <div class="wrap">
+        <h2 id="work">The work</h2>
+
+        <div class="prose">
+          <p>The top three are North Carolina (0.86), Tennessee (0.85) and South Carolina (0.83). They carry 23 to 35% more traffic per lane-mile than the median, and their populations grew 2.7 to 3.8% in two years. Indiana and Florida tie for fifth at 0.76.</p>
+        </div>
+
+        <figure class="chart">
+          <p class="chart-title">Top 10 states by combined score</p>
+          <p class="chart-units">Combined score from 0 to 1 (average of three percentile ranks). Higher means a stronger case for a new interstate.</p>
+          <ol class="bar-chart wide-labels" aria-label="Top 10 states by combined score, from 0 to 1">
+            <li><span class="label">1. North Carolina</span><span class="track"><span class="bar" style="width:86%"></span></span><span class="value">0.86</span></li>
+            <li><span class="label">2. Tennessee</span><span class="track"><span class="bar" style="width:85%"></span></span><span class="value">0.85</span></li>
+            <li><span class="label">3. South Carolina</span><span class="track"><span class="bar" style="width:83%"></span></span><span class="value">0.83</span></li>
+            <li><span class="label">4. Alabama</span><span class="track"><span class="bar soft" style="width:78%"></span></span><span class="value">0.78</span></li>
+            <li><span class="label">5. Indiana (tie)</span><span class="track"><span class="bar soft" style="width:76%"></span></span><span class="value">0.76</span></li>
+            <li><span class="label">5. Florida (tie)</span><span class="track"><span class="bar soft" style="width:76%"></span></span><span class="value">0.76</span></li>
+            <li><span class="label">7. Texas</span><span class="track"><span class="bar soft" style="width:72%"></span></span><span class="value">0.72</span></li>
+            <li><span class="label">8. Georgia</span><span class="track"><span class="bar soft" style="width:71%"></span></span><span class="value">0.71</span></li>
+            <li><span class="label">9. Delaware</span><span class="track"><span class="bar soft" style="width:65%"></span></span><span class="value">0.65</span></li>
+            <li><span class="label">10. Missouri</span><span class="track"><span class="bar soft" style="width:62%"></span></span><span class="value">0.62</span></li>
+          </ol>
+          <p class="chart-note">Dark bars: the three recommended states. Indiana and Florida tie for fifth, so both are shown and the next rank is seventh. Bars start at zero.</p>
+          <figcaption><span class="source">Source: team analysis of FHWA Highway Statistics (VM-2, HM-60), FTA National Transit Database, and U.S. Census Bureau population estimates and state government finances.</span></figcaption>
+        </figure>
+
+        <figure>
+          <div class="table-wrap">
+            <table>
+              <caption>Top 10 states: combined score (0&ndash;1) and its inputs. Traffic in million vehicle-miles per lane-mile per year; population growth in percent over two years.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="num">Rank</th>
+                  <th scope="col">State</th>
+                  <th scope="col" class="num">Score</th>
+                  <th scope="col" class="num">Traffic per lane-mile</th>
+                  <th scope="col" class="num">Transit trips per person</th>
+                  <th scope="col" class="num">Debt to revenue</th>
+                  <th scope="col" class="num">Population growth</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">1</td><th scope="row">North Carolina</th><td class="num">0.86</td><td class="num">4.13</td><td class="num">4.6</td><td class="num">0.16</td><td class="num">3.2</td></tr>
+                <tr><td class="num">2</td><th scope="row">Tennessee</th><td class="num">0.85</td><td class="num">4.55</td><td class="num">2.9</td><td class="num">0.17</td><td class="num">2.7</td></tr>
+                <tr><td class="num">3</td><th scope="row">South Carolina</th><td class="num">0.83</td><td class="num">4.42</td><td class="num">1.5</td><td class="num">0.33</td><td class="num">3.8</td></tr>
+                <tr><td class="num">4</td><th scope="row">Alabama</th><td class="num">0.78</td><td class="num">3.49</td><td class="num">1.0</td><td class="num">0.25</td><td class="num">1.7</td></tr>
+                <tr><td class="num">5 (tie)</td><th scope="row">Indiana</th><td class="num">0.76</td><td class="num">3.92</td><td class="num">3.3</td><td class="num">0.15</td><td class="num">1.4</td></tr>
+                <tr><td class="num">5 (tie)</td><th scope="row">Florida</th><td class="num">0.76</td><td class="num">5.21</td><td class="num">8.1</td><td class="num">0.15</td><td class="num">3.8</td></tr>
+                <tr><td class="num">7</td><th scope="row">Texas</th><td class="num">0.72</td><td class="num">4.39</td><td class="num">6.6</td><td class="num">0.30</td><td class="num">4.0</td></tr>
+                <tr><td class="num">8</td><th scope="row">Georgia</th><td class="num">0.71</td><td class="num">4.89</td><td class="num">6.6</td><td class="num">0.21</td><td class="num">2.5</td></tr>
+                <tr><td class="num">9</td><th scope="row">Delaware</th><td class="num">0.65</td><td class="num">5.60</td><td class="num">7.8</td><td class="num">0.30</td><td class="num">2.9</td></tr>
+                <tr><td class="num">10</td><th scope="row">Missouri</th><td class="num">0.62</td><td class="num">3.41</td><td class="num">6.0</td><td class="num">0.16</td><td class="num">1.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Tennessee's traffic figure averages 2022 and 2023 only.</figcaption>
+        </figure>
+
+        <figure class="chart">
+          <p class="chart-title">Interstate traffic per lane-mile in the top three states, 2022&ndash;2024</p>
+          <p class="chart-units">Million vehicle-miles per lane-mile per year. Bars start at zero; the scale runs to 5.</p>
+          <p class="ref-key">Dashed line: median of the 50 states, 3.37</p>
+
+          <div class="chart-group">
+            <p class="chart-group-label" id="g-nc">North Carolina</p>
+            <ol class="bar-chart has-ref short-labels" style="--ref:67.4%" aria-labelledby="g-nc">
+              <li><span class="label">2022</span><span class="track"><span class="bar" style="width:81.8%"></span></span><span class="value">4.09</span></li>
+              <li><span class="label">2023</span><span class="track"><span class="bar" style="width:81.7%"></span></span><span class="value">4.08</span></li>
+              <li><span class="label">2024</span><span class="track"><span class="bar" style="width:84.4%"></span></span><span class="value">4.22</span></li>
+            </ol>
+          </div>
+
+          <div class="chart-group">
+            <p class="chart-group-label" id="g-tn">Tennessee</p>
+            <ol class="bar-chart has-ref short-labels" style="--ref:67.4%" aria-labelledby="g-tn">
+              <li><span class="label">2022</span><span class="track"><span class="bar" style="width:88.9%"></span></span><span class="value">4.44</span></li>
+              <li><span class="label">2023</span><span class="track"><span class="bar" style="width:93.1%"></span></span><span class="value">4.66</span></li>
+              <li><span class="label">2024</span><span class="track is-missing"><span class="missing-text">Missing</span></span><span class="value">&ndash;</span></li>
+            </ol>
+          </div>
+
+          <div class="chart-group">
+            <p class="chart-group-label" id="g-sc">South Carolina</p>
+            <ol class="bar-chart has-ref short-labels" style="--ref:67.4%" aria-labelledby="g-sc">
+              <li><span class="label">2022</span><span class="track"><span class="bar" style="width:87.5%"></span></span><span class="value">4.37</span></li>
+              <li><span class="label">2023</span><span class="track"><span class="bar" style="width:88.8%"></span></span><span class="value">4.44</span></li>
+              <li><span class="label">2024</span><span class="track"><span class="bar" style="width:88.8%"></span></span><span class="value">4.44</span></li>
+            </ol>
+          </div>
+
+          <p class="chart-note">All three stay above the median in every year with data. Tennessee's 2024 traffic value is missing in the source, so it is left as a gap, not a zero.</p>
+          <figcaption><span class="source">Source: FHWA Highway Statistics, tables VM-2 (traffic) and HM-60 (lane-miles).</span></figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3>Recommendation</h3>
+          <p>Fund corridor feasibility studies in North Carolina, Tennessee and South Carolina first, and focus on improving existing interstates elsewhere.</p>
+
+          <h3>Limits</h3>
+          <ul>
+            <li>Tennessee uses 2022&ndash;2023 only, because its 2024 traffic value is missing.</li>
+            <li>The score averages three ranks equally, which is a judgment call.</li>
+            <li>The District of Columbia and Puerto Rico are excluded because they have no state finance data.</li>
+            <li>A high score supports a study, not a decision to build.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="learned">
+      <div class="wrap prose">
+        <h2 id="learned">What I learned</h2>
+        <p>A gap in the data should stay visible. Counting Tennessee's missing 2024 value as zero would have pulled its three-year average below the 3.37 median and dropped it from the ranking.</p>
+        <p>A combined score rests on choices, such as weighting three ranks equally. Stating those choices next to the result lets a reader judge how far to trust it.</p>
+        <p>The right ask is sized to the evidence: a ranking like this supports a feasibility study, not a decision to build.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="credits">
+      <div class="wrap credits">
+        <h2 id="credits">Credits</h2>
+        <p>BADM 554 team project (AN2 Team 05) with Nathaniel Asugi (transit data), Duyen Nguyen (state finance data) and Sandra (Peihan) (population data). I sourced and analyzed the highway data and combined the four members' data as integrator.</p>
+        <p>Sources: <a href="https://www.fhwa.dot.gov/policyinformation/statistics.cfm">FHWA Highway Statistics</a>, tables VM-2 and HM-60; FTA National Transit Database; U.S. Census Bureau population estimates and state government finances.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <a class="back-link" href="../#work">&larr; All work</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; Madhulika Kanderi</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

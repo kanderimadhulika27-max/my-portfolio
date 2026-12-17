@@ -602,3 +602,105 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .wrap.credits > * {
   max-width: var(--measure);
 }
+
+/* ---------- Charts: title, units and source ---------- */
+
+.chart { max-width: 40rem; }
+
+.chart-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.2rem;
+}
+
+.chart-units {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.chart-note {
+  font-size: 0.92rem;
+  margin: 0.75rem 0 0;
+}
+
+.chart .source { display: block; margin-top: 0.35rem; }
+
+/* Bars that need less emphasis than the accent */
+.bar-chart .bar.soft { background: #6b8a7a; }
+
+/* Small multiples: one group of bars per state */
+
+.chart-group + .chart-group { margin-top: 1.25rem; }
+
+.chart-group-label {
+  font-weight: 600;
+  font-size: 0.98rem;
+  margin: 0 0 0.2rem;
+}
+
+/* Reference line (for example a median) drawn through every track.
+   Set --ref on the list as a percentage of the track width. */
+.bar-chart.has-ref .track::after {
+  content: "";
+  position: absolute;
+  left: var(--ref);
+  top: -0.4rem;
+  bottom: -0.4rem;
+  border-left: 2px dashed var(--text);
+  z-index: 0;
+}
+
+.ref-key {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  margin: 0 0 1rem;
+}
+
+.ref-key::before {
+  content: "";
+  width: 0;
+  height: 1.1rem;
+  border-left: 2px dashed var(--text);
+}
+
+/* A missing value: an empty track with a label, never a zero-length bar */
+.bar-chart .missing-text {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 0.1rem 0.4rem 0.1rem 0;
+  white-space: nowrap;
+}
+
+.bar-chart .track.is-missing {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    var(--rule) 5px 7px
+  );
+  border-radius: 0 4px 4px 0;
+}
+
+/* Wider label column for charts with longer labels */
+.bar-chart.wide-labels li { grid-template-columns: 11rem minmax(0, 1fr) 3rem; }
+
+@media (max-width: 30rem) {
+  .bar-chart.wide-labels li { grid-template-columns: 7.5rem minmax(0, 1fr) 2.6rem; }
+}
+
+/* Narrow label column for short labels such as years */
+.bar-chart.short-labels li { grid-template-columns: 3.25rem minmax(0, 1fr) 3rem; }
+
+td.num { white-space: nowrap; }
