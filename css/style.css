@@ -1311,3 +1311,19 @@ td.num { white-space: nowrap; }
   .pager .wrap { grid-template-columns: 1fr; gap: 0.75rem; }
   .pager .pager-next { grid-column: auto; text-align: left; }
 }
+
+/* Desktop and phone screenshots side by side, sized to their widths */
+.shot-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.shot-pair figure { margin: 0; }
+
+@media (max-width: 44rem) {
+  .shot-pair { grid-template-columns: 1fr; }
+  .shot-pair figure:last-child { max-width: 15rem; }
+}
