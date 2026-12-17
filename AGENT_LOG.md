@@ -79,3 +79,35 @@ Follow-up answers: the EcoLens placeholders were still in the request, so I was 
 Every page (home and all eight work pages) was loaded in Chromium at 375 and 1440 pixels wide. No page scrolls sideways, no image fails to load and no element runs off the screen. The stacked table was also checked at 320 and 700 pixels. The only thing wider than the phone screen is the SQL code block on the missing-row page, which scrolls inside its own box as before.
 
 `content.md` was not committed.
+
+## 2026-12-17: one work item per project, and phone fixes
+
+**Tool:** Claude Code (cloud session), model Claude Opus 5.5.
+
+### Request
+
+> Read AGENT_LOG.md. I want one work item per project. "The missing row" and "Four datasets, one warehouse" belong to the same project as "Where should the next interstate go?", so merge them into next-interstate.html.
+>
+> Keep the stakeholder question, ranking and recommendation first. After them, add a short section called "How I built the data" with the four-source diagram and row counts, and one called "The missing row" with the join diagram, the short SQL excerpt and the Tennessee 2024 finding. Remove repeated text, and keep every number, limit, source and teammate credit, including the notes on ChatGPT use. Then delete missing-row.html and four-datasets.html, and remove their home page cards and any links to them.
+>
+> In separate commits, make the diagram labels readable on a phone, stop the menu making the page jump, and stop the SQL block being cut off. Check for broken links, test every page at 375, 768 and 1440 pixels, update AGENT_LOG.md and push the branch.
+
+The previous pull request had been merged, so the branch was restarted from the latest main.
+
+### What changed
+
+- `work/next-interstate.html`: now the single page for the interstate project. Order: the question, what I did, "The ranking" (both charts, the top-10 table, the recommendation and the limits), then two new sections.
+  - "How I built the data": the four-source diagram (highway 156, population 156, transit 168, finance 150 rows, into one 156-row state-year table), the row-count table and the four checks, each at 0.
+  - "The missing row": the full outer join (155 matched, 0 only in VM-2, 1 only in HM-60: Tennessee 2024), the join diagram, the counts table, the SQL excerpt, and the per-lane-mile comparison from the same tables (District of Columbia 6.80 down to Delaware 5.60; 34 of 52 entries above 3 million; California, Texas and Florida lead on total traffic). That chart now has a title, units and a source line like the others.
+  - "What I learned" from the three pages is combined into four paragraphs without repeats.
+  - Credits keep every teammate and their part (Nathaniel Asugi: transit data and the data contract; Duyen Nguyen: finance data and the BigQuery deployment; Sandra (Peihan): population data and the README), both ChatGPT notes (the team used it to organize notes and compare design options; for the individual missing-row work I used it for setup help and checked the results myself), and all sources. The header adds Tools: DuckDB, BigQuery.
+- `work/missing-row.html`, `work/four-datasets.html`: deleted. Their home page cards are removed. No other page linked to them except four-datasets' link to next-interstate, which went with it.
+- Diagram labels: the join diagram's labels were about 8px on a 375px screen. Below 36rem a stacked version of the diagram is shown, with labels beside each region at about 14-15px. The other diagrams (four sources, Ekin flow, counting fan-out, Kellton flow) are HTML text and were already at full size.
+- Menu: the menu was visible until `js/main.js` ran and then collapsed (a layout shift of 0.19 when the script was slowed down), and opening it pushed the page down 160px. It is now hidden by CSS until opened and drops over the page. Both shifts measure 0. Escape and choosing a link still close it. One trade-off: if `main.js` failed to load, the menu could not be opened on a phone.
+- SQL block: at 375px it was 64px wider than its box. The query is now split onto shorter lines (the same query) and, below 36rem, code uses smaller type and wraps instead of scrolling sideways. It fits at 375px without wrapping; at 320px two lines wrap.
+
+### Testing
+
+Every page (home and the five work pages) was loaded in Chromium at 375, 768 and 1440 pixels: no sideways scrolling, no broken images and nothing running off the screen. All 71 links and image paths were checked: every internal page, image and `#anchor` target exists, and every `aria-labelledby` points to an element on the page. External links: the EcoLens app and the Ekin team site answered normally (200). LinkedIn answered 999, its usual reply to automated requests, and the FHWA site closed the connection, so those two could not be checked from here and should be opened in a browser.
+
+The "What I learned" text on the interstate page still includes paragraphs drafted in an earlier session from the facts in the content file; those should be rewritten in my own words.

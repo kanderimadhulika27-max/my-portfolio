@@ -207,7 +207,23 @@ section + section { border-top: 1px solid var(--rule); }
 
   .site-nav { width: 100%; }
 
-  .js .site-nav[data-open="false"] { display: none; }
+  /* With JavaScript the menu drops over the page instead of pushing it
+     down, and stays hidden until opened (also before main.js runs), so
+     the content never jumps. */
+  .js .site-header { position: relative; z-index: 10; }
+
+  .js .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0 1.5rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 8px 16px rgba(31, 29, 26, 0.08);
+  }
+
+  .js .site-nav:not([data-open="true"]) { display: none; }
 
   .site-nav ul {
     flex-direction: column;
@@ -956,5 +972,24 @@ td.num { white-space: nowrap; }
     font-size: 0.85rem;
     font-weight: 400;
     line-height: 1.35;
+  }
+}
+
+/* Join diagram: side-by-side circles on wide screens, stacked on phones */
+.join-diagram .join-narrow { display: none; max-width: 24rem; }
+
+@media (max-width: 36rem) {
+  .join-diagram .join-wide { display: none; }
+  .join-diagram .join-narrow { display: block; }
+}
+
+/* Code on phones: smaller type and padding, and long lines wrap instead
+   of running off the edge */
+@media (max-width: 36rem) {
+  pre {
+    padding: 1rem 0.9rem;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }
