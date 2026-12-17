@@ -858,3 +858,27 @@ td.num { white-space: nowrap; }
 @media (max-width: 30rem) {
   .bar-chart.wide-values li { grid-template-columns: 7.5rem minmax(0, 1fr) 3.2rem; }
 }
+
+/* ---------- Walkthrough: numbered screenshots ---------- */
+
+.walkthrough {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  align-items: start;
+}
+
+.walkthrough figure { margin: 0; }
+
+.screenshot {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+@media (max-width: 44rem) {
+  .walkthrough { grid-template-columns: 1fr; gap: 2rem; }
+}
