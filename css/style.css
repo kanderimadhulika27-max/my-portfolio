@@ -799,3 +799,62 @@ td.num { white-space: nowrap; }
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
+
+/* ---------- Fan-out diagram: one record becomes several rows ---------- */
+
+.fanout {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) 3rem minmax(0, 20rem);
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 40rem;
+}
+
+.fanout-source {
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 2px;
+}
+
+.fanout-source strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+
+.fanout-source span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.fanout-arrow {
+  display: flex;
+  justify-content: center;
+}
+
+.fanout-arrow::before {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.fanout table { min-width: 0; width: 100%; background: var(--surface); }
+.fanout th, .fanout td { padding-left: 0.75rem; }
+
+@media (max-width: 36rem) {
+  .fanout { grid-template-columns: 1fr; }
+  .fanout-arrow::before { transform: rotate(135deg); }
+}
+
+/* Bar chart with wider value column, for numbers like 2,367 */
+.bar-chart.wide-values li { grid-template-columns: 11rem minmax(0, 1fr) 3.5rem; }
+
+@media (max-width: 30rem) {
+  .bar-chart.wide-values li { grid-template-columns: 7.5rem minmax(0, 1fr) 3.2rem; }
+}
