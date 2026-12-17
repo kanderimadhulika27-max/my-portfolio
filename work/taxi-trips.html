@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The taxi trips that went missing | Madhulika Kanderi</title>
+  <meta name="description" content="How the wrong SQL join would have hidden 511,157 New York taxi trips and $18.2 million in fares.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../">Madhulika Kanderi</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <a class="back-link" href="../#work">&larr; All work</a>
+    </div>
+
+    <header class="case-header">
+      <div class="wrap">
+        <p class="eyebrow">Data &middot; Business</p>
+        <h1>The taxi trips that went missing</h1>
+        <p class="lede">How the wrong SQL join would have hidden 511,157 New York taxi trips and $18.2 million in fares.</p>
+        <ul class="case-meta">
+          <li><strong>Context:</strong> individual coursework, BADM 554</li>
+          <li><strong>Tools:</strong> BigQuery, SQL</li>
+          <li><strong>Data:</strong> 2022 New York City yellow taxi trips, 36,256,539 rows</li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="case-section" aria-labelledby="question">
+      <div class="wrap prose">
+        <h2 id="question">The question</h2>
+        <p>Can every taxi trip be matched to a known pickup neighborhood, and how much money is attached to the trips that can't?</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="did">
+      <div class="wrap prose">
+        <h2 id="did">What I did</h2>
+        <p>I joined the trips to the taxi zone table in two ways.</p>
+        <ul>
+          <li>An <strong>inner join</strong> keeps only trips with a known pickup zone.</li>
+          <li>A <strong>left join</strong> keeps every trip, so the unmatched ones stay visible.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="results">
+      <div class="wrap">
+        <h2 id="results">The results</h2>
+
+        <div class="prose">
+          <p>511,157 trips, about 1.4% of all trips, had no matching pickup zone. Together they were charged $18,230,612.37. An inner join would have dropped all of them without a warning.</p>
+        </div>
+
+        <figure>
+          <div class="table-wrap">
+            <table>
+              <caption>Row counts before and after each join</caption>
+              <thead>
+                <tr><th scope="col">Measure</th><th scope="col" class="num">Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Trips in the original table</td><td class="num">36,256,539</td></tr>
+                <tr><td>Rows after the inner join</td><td class="num">35,747,183</td></tr>
+                <tr><td>Rows after the left join</td><td class="num">36,258,340</td></tr>
+                <tr><td>Trips with no matching pickup zone</td><td class="num"><strong>511,157</strong></td></tr>
+                <tr><td>Total charged on those trips</td><td class="num"><strong>$18,230,612.37</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <figure>
+          <pre class="sql"><code>SELECT COUNT(*) AS left_join_rows,
+       COUNTIF(z.zone_id IS NULL)
+         AS trips_with_no_zone
+FROM trips AS t
+LEFT JOIN zones AS z
+  ON t.pickup_location_id = z.zone_id;</code></pre>
+          <figcaption>In plain English: keep every trip, attach its pickup zone where one exists, then count all the rows and the trips that found no zone. Table names are shortened for reading.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="surprise">
+      <div class="wrap">
+        <h2 id="surprise">The surprise</h2>
+
+        <div class="prose">
+          <p>I expected the left join to return exactly the original number of rows. It returned 1,801 more.</p>
+          <p>I found repeated IDs in the zone table: zone 103 appears three times and zone 56 twice, so some trips matched more than one row.</p>
+        </div>
+
+        <figure>
+          <div class="table-wrap">
+            <table>
+              <caption>Where the extra rows came from</caption>
+              <thead>
+                <tr><th scope="col">Zone ID</th><th scope="col" class="num">Rows in the zone table</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>103</td><td class="num">3</td></tr>
+                <tr><td>56</td><td class="num">2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>A zone ID should appear once. Each trip picked up in one of these zones matched every copy, so it appeared more than once after the join.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="zones">
+      <div class="wrap">
+        <h2 id="zones">Where the money is</h2>
+
+        <figure class="chart">
+          <p class="chart-title">Ten pickup zones with the highest total charged, 2022</p>
+          <p class="chart-units">Total charged on yellow taxi trips, in millions of dollars. Bars start at zero.</p>
+          <ol class="bar-chart wide-labels" aria-label="Ten pickup zones with the highest total charged in 2022, in millions of dollars">
+            <li><span class="label">JFK Airport</span><span class="track"><span class="bar" style="width:100%"></span></span><span class="value">104.6</span></li>
+            <li><span class="label">LaGuardia Airport</span><span class="track"><span class="bar" style="width:42.9%"></span></span><span class="value">44.9</span></li>
+            <li><span class="label">Midtown Center</span><span class="track"><span class="bar" style="width:25.4%"></span></span><span class="value">26.6</span></li>
+            <li><span class="label">Upper East Side South</span><span class="track"><span class="bar" style="width:25.1%"></span></span><span class="value">26.3</span></li>
+            <li><span class="label">Upper East Side North</span><span class="track"><span class="bar" style="width:23.6%"></span></span><span class="value">24.7</span></li>
+            <li><span class="label">Times Sq/Theatre District</span><span class="track"><span class="bar" style="width:22.3%"></span></span><span class="value">23.3</span></li>
+            <li><span class="label">Penn Station/Madison Sq West</span><span class="track"><span class="bar" style="width:20.7%"></span></span><span class="value">21.7</span></li>
+            <li><span class="label">Midtown East</span><span class="track"><span class="bar" style="width:20.2%"></span></span><span class="value">21.1</span></li>
+            <li><span class="label">Clinton East</span><span class="track"><span class="bar" style="width:19.7%"></span></span><span class="value">20.6</span></li>
+            <li><span class="label">Murray Hill</span><span class="track"><span class="bar" style="width:19.2%"></span></span><span class="value">20.1</span></li>
+          </ol>
+          <figcaption><span class="source">Source: New York City Taxi and Limousine Commission trip data, BigQuery public datasets.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="limits">
+      <div class="wrap prose">
+        <h2 id="limits">Limits</h2>
+        <p>The repeated zone IDs should be fixed before using the joined totals in a final business report.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="learned">
+      <div class="wrap prose">
+        <h2 id="learned">What I learned</h2>
+        <p>Don't assume a join is right because of its type. Check that the keys are unique, and check whether the unmatched rows matter to the business question.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="credits">
+      <div class="wrap credits">
+        <h2 id="credits">Credits</h2>
+        <p>Individual coursework for BADM 554.</p>
+        <p>I used ChatGPT to test and critique my queries. Its first answer used an inner join, which would have dropped the trips I was looking for, so I rejected it.</p>
+        <p>Source: New York City Taxi and Limousine Commission trip data, BigQuery public datasets.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <a class="back-link" href="../#work">&larr; All work</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; Madhulika Kanderi</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
