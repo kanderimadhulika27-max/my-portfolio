@@ -108,6 +108,6 @@ The previous pull request had been merged, so the branch was restarted from the 
 
 ### Testing
 
-Every page (home and the five work pages) was loaded in Chromium at 375, 768 and 1440 pixels: no sideways scrolling, no broken images and nothing running off the screen. All 71 links and image paths were checked: every internal page, image and `#anchor` target exists, and every `aria-labelledby` points to an element on the page. The four external links (FHWA, the EcoLens app, the Ekin team site and LinkedIn) could not be opened from this session's network, so they were not checked.
+Every page (home and the five work pages) was loaded in Chromium at 375, 768 and 1440 pixels: no sideways scrolling, no broken images and nothing running off the screen. All 71 links and image paths were checked: every internal page, image and `#anchor` target exists, and every `aria-labelledby` points to an element on the page. External links: the EcoLens app and the Ekin team site answered normally (200). LinkedIn answered 999, its usual reply to automated requests, and the FHWA site closed the connection, so those two could not be checked from here and should be opened in a browser.
 
 The "What I learned" text on the interstate page still includes paragraphs drafted in an earlier session from the facts in the content file; those should be rewritten in my own words.
