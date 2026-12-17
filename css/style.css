@@ -958,3 +958,11 @@ td.num { white-space: nowrap; }
     line-height: 1.35;
   }
 }
+
+/* Join diagram: side-by-side circles on wide screens, stacked on phones */
+.join-diagram .join-narrow { display: none; max-width: 24rem; }
+
+@media (max-width: 36rem) {
+  .join-diagram .join-wide { display: none; }
+  .join-diagram .join-narrow { display: block; }
+}
